@@ -1,0 +1,16 @@
+stateDiagram-v2
+    direction LR
+    [*] --> new: Клиент или менеджер<br/>создаёт заявку
+    new --> confirmed: Менеджер<br/>подтверждает
+    new --> cancelled: Клиент / менеджер<br/>отменяет
+    confirmed --> paid: Внесена полная оплата<br/>(автоматически)
+    confirmed --> cancelled: Клиент / менеджер<br/>отменяет
+    paid --> completed: Менеджер, после<br/>начала тура
+    paid --> cancelled: Только менеджер<br/>(возврат)
+    completed --> [*]
+    cancelled --> [*]
+    new: Новая
+    confirmed: Подтверждена
+    paid: Оплачена
+    completed: Завершена
+    cancelled: Отменена

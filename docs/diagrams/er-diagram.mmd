@@ -1,0 +1,82 @@
+erDiagram
+    USERS ||--o{ BOOKINGS : "оформляет (client_id)"
+    USERS |o--o{ BOOKINGS : "ведёт (manager_id)"
+    USERS |o--o{ TOURS : "создаёт (created_by)"
+    USERS |o--o{ PAYMENTS : "принимает (created_by)"
+    USERS |o--o{ AUDIT_LOG : "выполняет"
+    COUNTRIES ||--o{ HOTELS : "содержит"
+    COUNTRIES ||--o{ TOURS : "направление"
+    HOTELS |o--o{ TOURS : "размещение"
+    TOURS ||--o{ BOOKINGS : "бронируется"
+    BOOKINGS ||--o{ PAYMENTS : "оплачивается"
+
+    USERS {
+        INTEGER id PK
+        TEXT email UK "NOT NULL, NOCASE"
+        TEXT password_hash "NOT NULL, scrypt"
+        TEXT full_name "NOT NULL, 2-100"
+        TEXT phone
+        TEXT role "client|manager|admin"
+        INTEGER is_active "0|1"
+        TEXT created_at
+        TEXT updated_at
+    }
+    COUNTRIES {
+        INTEGER id PK
+        TEXT name UK "NOT NULL"
+        INTEGER visa_required "0|1"
+    }
+    HOTELS {
+        INTEGER id PK
+        INTEGER country_id FK "NOT NULL"
+        TEXT name "UNIQUE(country_id,name)"
+        TEXT city "NOT NULL"
+        INTEGER stars "1-5"
+    }
+    TOURS {
+        INTEGER id PK
+        TEXT title "NOT NULL, 3-120"
+        TEXT description
+        INTEGER country_id FK "NOT NULL"
+        INTEGER hotel_id FK "NULL"
+        TEXT departure_city "NOT NULL"
+        TEXT start_date "date"
+        INTEGER nights "1-60"
+        TEXT meal_type "RO|BB|HB|FB|AI"
+        INTEGER price ">= 0"
+        INTEGER seats_total "1-500"
+        INTEGER is_published "0|1"
+        INTEGER created_by FK
+        TEXT created_at
+        TEXT updated_at
+    }
+    BOOKINGS {
+        INTEGER id PK
+        INTEGER tour_id FK "NOT NULL"
+        INTEGER client_id FK "NOT NULL"
+        INTEGER manager_id FK "NULL"
+        INTEGER persons "1-10"
+        INTEGER total_price ">= 0"
+        TEXT status "new|confirmed|paid|completed|cancelled"
+        TEXT contact_phone "NOT NULL"
+        TEXT comment
+        TEXT created_at
+        TEXT updated_at
+    }
+    PAYMENTS {
+        INTEGER id PK
+        INTEGER booking_id FK "NOT NULL, CASCADE"
+        INTEGER amount "> 0"
+        TEXT method "card|cash|transfer"
+        TEXT paid_at
+        INTEGER created_by FK
+    }
+    AUDIT_LOG {
+        INTEGER id PK
+        INTEGER user_id FK
+        TEXT action
+        TEXT entity
+        INTEGER entity_id
+        TEXT details
+        TEXT created_at
+    }

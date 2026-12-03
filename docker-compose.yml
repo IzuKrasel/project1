@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Задайте JWT_SECRET в .env}
+      TRUST_PROXY: "0"
+    volumes:
+      - tourdesk-data:/app/data
+    restart: unless-stopped
+volumes:
+  tourdesk-data:

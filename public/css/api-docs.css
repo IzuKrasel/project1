@@ -1,0 +1,12 @@
+/* страница /api-docs */
+.op { background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow); margin-bottom: 8px; overflow: hidden; }
+.op summary { display: flex; gap: 10px; align-items: center; padding: 10px 14px; cursor: pointer; flex-wrap: wrap; }
+.op summary code { font-weight: 600; }
+.method { display: inline-block; min-width: 64px; text-align: center; border-radius: 6px; color: #fff; font-weight: 700; font-size: .8rem; padding: 3px 6px; }
+.m-get { background: #2f7fc1; } .m-post { background: #2f8a57; } .m-put { background: #b7791f; } .m-patch { background: #7a5ab8; } .m-delete { background: #c2412d; }
+.op__body { padding: 4px 16px 14px; border-top: 1px solid #efece6; font-size: .92rem; }
+.op__body pre { background: #17393c; color: #e6f2f1; padding: 10px; border-radius: 6px; overflow: auto; font-size: .82rem; }
+.lock { font-size: .8rem; color: var(--c-muted); }
+.tag-title { margin: 26px 0 10px; }
+.docs-intro { margin-bottom: 10px; }
+.docs-nav { display: flex !important; flex-direction: row !important; width: auto !important; margin-left: auto; padding: 0 !important; order: 0 !important; }

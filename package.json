@@ -1,0 +1,25 @@
+{
+  "name": "tourdesk",
+  "version": "1.0.0",
+  "description": "ТурДеск — веб-приложение (SPA) для оптимизации работы туристической фирмы",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "migrate": "node --disable-warning=ExperimentalWarning server/db/migrate.js",
+    "seed": "node --disable-warning=ExperimentalWarning server/db/seed.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/unit/*.test.js\" \"tests/integration/*.test.js\"",
+    "test:coverage": "node --disable-warning=ExperimentalWarning --test --experimental-test-coverage --test-coverage-include=\"server/**\" \"tests/unit/*.test.js\" \"tests/integration/*.test.js\"",
+    "test:e2e": "node --disable-warning=ExperimentalWarning tests/e2e/run-e2e.js",
+    "bench": "node --disable-warning=ExperimentalWarning scripts/benchmark.js",
+    "docs:api": "node --disable-warning=ExperimentalWarning scripts/build-api-docs.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

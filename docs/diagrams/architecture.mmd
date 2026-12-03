@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph Client["Клиент — браузер (SPA)"]
+        direction TB
+        V["Представления<br/>views/*.js"] --> R["Роутер<br/>History API"]
+        V --> A["API-клиент<br/>fetch + JWT"]
+        V --> U["UI-утилиты<br/>h(), формы, модалки"]
+    end
+    subgraph Server["Сервер — Node.js 22 (без внешних зависимостей)"]
+        direction TB
+        H["HTTP-сервер node:http<br/>заголовки безопасности, статика"] --> RT["Маршрутизатор<br/>+ middleware: JWT, роли, rate limit"]
+        RT --> C["Контроллеры<br/>валидация входа"]
+        C --> S["Сервисы<br/>бизнес-логика, транзакции"]
+        S --> RP["Репозитории<br/>параметризованный SQL"]
+        C --> RP
+    end
+    DB[("SQLite<br/>node:sqlite, WAL<br/>миграции 001–003")]
+    A -- "REST / JSON<br/>Authorization: Bearer" --> H
+    H -- "index.html, js, css" --> Client
+    RP --> DB

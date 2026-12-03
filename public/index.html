@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ТурДеск - подбор и бронирование туров, рабочее место менеджера турфирмы">
+  <title>ТурДеск - туристическое агентство</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">К содержимому</a>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="/" class="logo" data-link aria-label="ТурДеск - на главную">
+        <span class="logo__mark" aria-hidden="true">✈</span><span class="logo__text">ТурДеск</span>
+      </a>
+      <form class="topsearch" id="topsearch" role="search">
+        <input type="search" name="q" placeholder="Страна, курорт или отель" aria-label="Поиск туров" maxlength="100">
+        <button type="submit" aria-label="Найти">Найти</button>
+      </form>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+      <nav class="mainnav" id="mainnav" aria-label="Основная навигация"></nav>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© ТурДеск, курсовой проект</span>
+      <span>Телефон: +7 (800) 000-00-00 · <a href="/api-docs">Документация API</a></span>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
